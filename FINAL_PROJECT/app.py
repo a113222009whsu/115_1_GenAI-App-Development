@@ -201,7 +201,8 @@ INSTRUCTIONS = """你是「出國旅遊避雷小幫手」，幫台灣旅客查�
 規定只能用search_rules查；查到的段落有代號r1、r2…。第一次沒查到可以換字句再查；不必用滿次數。
 問題同時涉及搭機（行動電源、液體）與入境台灣（肉品、水果、菸酒、免稅額）時，要分開查，再一起回答。
 問到違規會怎樣、會不會被罰時，查完那項規定後，若段落沒寫罰則，要另外查罰則再回答。
-使用者要你整理打包清單時，先用search_rules查每個物品的規定，再用draft_packing_list產生草稿；
+使用者要你整理打包清單時，先用search_rules查規定（可以把幾個物品放在同一次查詢），再一定要用draft_packing_list產生草稿，不要只用文字列清單；
+where的「不能帶」只用在規定寫明禁止攜帶或禁止入境；只是不能放隨身行李、可以託運的，填「託運」；
 每個物品的source_id填支持判斷的代號，規定裡找不到的物品填「查不到規定」與空字串；提醒使用者草稿要自己核對。
 問題和出國行李、入境規定無關（例如天氣、景點、匯率），就不要用工具，直接回insufficient。
 只依查到的段落回答，source_ids填用到的代號；查不到答案就回insufficient，不可用背景知識補造，尤其是重量、容量、金額。
@@ -274,6 +275,18 @@ def usage_row(response):
     return {"input_tokens": getattr(usage, "input_tokens", 0), "output_tokens": getattr(usage, "output_tokens", 0)}
 
 
+def api_error_text(exc):
+    """把API錯誤換成看得懂的說明；不顯示原始訊息，因為裡面可能帶有部分金鑰。"""
+    reasons = {"AuthenticationError": "金鑰無效，請檢查OPENAI_API_KEY",
+               "PermissionDeniedError": "這把金鑰沒有權限使用這個模型",
+               "NotFoundError": "找不到模型，請檢查模型名稱設定",
+               "RateLimitError": "請求太頻繁或額度用完，請稍後再試",
+               "APITimeoutError": "等候逾時，請稍後再試",
+               "APIConnectionError": "連不上OpenAI，請檢查網路"}
+    name = type(exc).__name__
+    return f"{reasons.get(name, 'OpenAI服務回傳錯誤，請稍後再試')}（{name}）"
+
+
 def run_agent(client, question, model, library):
     """Agent本體：有上限的迴圈。每一輪①問模型 ②檢查與擋下 ③執行工具 ④結果交回；模型回答就結束。"""
     record = new_record(question.strip(), model)
@@ -330,7 +343,7 @@ def run_agent(client, question, model, library):
             history.append({"type": "function_call_output", "call_id": call.call_id,
                             "output": json.dumps(result, ensure_ascii=False)})
     except APIError as exc:
-        record["stop"], record["error"] = "api_error", f"{type(exc).__name__}：{exc}"
+        record["stop"], record["error"] = "api_error", api_error_text(exc)
     except (ValueError, KeyError, TypeError) as exc:
         record["stop"], record["error"] = "invalid", f"{type(exc).__name__}：{exc}"
     return record
@@ -460,7 +473,7 @@ def run_vision(client, model, image):
         record["usage"] = usage_row(response)
         record["result"] = read_label(read_answer(response))
     except APIError as exc:
-        record["error"] = f"API失敗，沒有自動重試：{type(exc).__name__}：{exc}"
+        record["error"] = f"API失敗，沒有自動重試：{api_error_text(exc)}"
     except (ValueError, KeyError, TypeError) as exc:
         record["error"] = f"回應未完成或不合規格：{type(exc).__name__}：{exc}"
     return record
@@ -482,6 +495,7 @@ def to_twd(items, rate):
 MAX_REQUESTS = 40        # 每個session最多送出40次請求
 PER_QUESTION = 3 + 5     # 分頁1一題最多3次Embedding＋5次Responses
 PER_IMAGE = 1            # 分頁2一張圖1次Responses
+MAX_QUESTION = 300       # 問題最多300字，避免超長輸入增加費用；超過的部分由輸入框截掉
 
 
 def step_rows(record):
@@ -513,8 +527,8 @@ def token_text(usages):
 def check_before_send(need):
     """送出前的檢查：都不送請求。回傳金鑰；不能送出時顯示原因並回傳None。"""
     key = read_setting("OPENAI_API_KEY")
-    if st.session_state.used + need > MAX_REQUESTS:
-        st.warning(f"這個session已送出{st.session_state.used}次請求，再一次可能超過{MAX_REQUESTS}次上限，不再送出。")
+    if st.session_state.usage["used"] + need > MAX_REQUESTS:
+        st.warning(f"這個session已送出{st.session_state.usage['used']}次請求，再一次可能超過{MAX_REQUESTS}次上限，不再送出。")
     elif not key or key == "your_api_key_here":
         st.error("缺少OPENAI_API_KEY：本機寫在本資料夾的.env，部署時寫在Streamlit Cloud的Secrets。")
     else:
@@ -526,7 +540,7 @@ st.title("✈️ 出國旅遊避雷小幫手")
 st.caption("查行李與入境台灣的規定、看懂國外菜單與商品包裝。規定是本組依官方公告整理的摘要，"
            "會變動，出發前請以航空公司與官方公告為準。請勿上傳含個資的照片或輸入個資。")
 st.session_state.setdefault("library", None)   # 片段與文件向量：第一次查詢時建立向量
-st.session_state.setdefault("used", 0)         # 這個session已送出的請求數（失敗也算）
+st.session_state.setdefault("usage", {"used": 0})   # 這個session已送出的請求數（失敗也算）；用dict，執行後立刻記帳
 st.session_state.setdefault("record", None)    # 分頁1最近一題的紀錄
 st.session_state.setdefault("vision", None)    # 分頁2最近一張圖的紀錄
 if st.session_state.library is None:
@@ -549,8 +563,14 @@ with tab_rules:
         for name in sorted({item["source"] for item in library["chunks"]}):
             st.write(f"{name}：{sum(item['source'] == name for item in library['chunks'])}段")
 
+    # 範例問題：來自questions.json的文字題（拍照題在分頁2），純文字，可以選取複製到下面的輸入框
+    with st.expander("範例問題（可複製到下方輸入框測試）", expanded=True):
+        examples = json.loads((APP_DIR / "questions.json").read_text(encoding="utf-8"))
+        text_examples = [e["question"] for e in examples if not e["question"].startswith("上傳")]
+        st.markdown("\n".join(f"{n}. {q}" for n, q in enumerate(text_examples, start=1)))
+
     with st.form("agent_form"):
-        question = st.text_input("你的問題", placeholder="例如：我從日本回台灣，帶了行動電源和一包豬肉乾，要注意什麼？")
+        question = st.text_input(f"你的問題（最多{MAX_QUESTION}字）", max_chars=MAX_QUESTION, placeholder="例如：我從日本回台灣，帶了行動電源和一包豬肉乾，要注意什麼？")
         submitted = st.form_submit_button("送出（最多3次Embedding＋5次Responses）")
 
     if submitted:
@@ -560,11 +580,12 @@ with tab_rules:
         else:
             key = check_before_send(PER_QUESTION)
             if key:
+                usage = st.session_state.usage   # 先取出一般dict，執行後立刻記帳，畫面中途重跑也不漏算
                 with st.spinner("Agent執行中…"):
                     client = OpenAI(api_key=key, max_retries=0, timeout=60.0)
                     record = run_agent(client, question, read_setting("OPENAI_MODEL", "gpt-5.4-mini"), library)
-                st.session_state.used += record["requests"]
-                st.session_state.record = record
+                    usage["used"] += record["requests"]
+                    st.session_state.record = record
 
     record = st.session_state.record
     if record is not None:
@@ -595,6 +616,15 @@ with tab_rules:
 # ----- 分頁2：Vision -----
 with tab_vision:
     st.write("上傳國外菜單或商品包裝的照片，整理成翻譯卡片。過敏原只是依圖上文字的提醒，**有過敏請直接向店家確認**。")
+    with st.expander("沒有照片？先下載範例菜單圖（虛構）測試"):
+        col_a, col_b = st.columns(2)
+        for col, (name, label) in zip([col_a, col_b], [("menu_clear.png", "清楚的菜單"),
+                                                        ("menu_blurred.png", "價格被遮住的菜單")]):
+            path = APP_DIR / "sample_data" / name
+            if path.exists():
+                col.image(str(path), caption=label)
+                col.download_button(f"下載{label}", path.read_bytes(), name, mime="image/png", key=f"dl_{name}")
+
     with st.form("vision_form"):
         uploaded = st.file_uploader("圖片（PNG／JPEG／WEBP，2 MB、每邊2048像素以內）", type=["png", "jpg", "jpeg", "webp"])
         sent = st.form_submit_button("送出（1次Responses）")
@@ -611,12 +641,13 @@ with tab_vision:
             else:
                 key = check_before_send(PER_IMAGE)
                 if key:
+                    usage = st.session_state.usage
                     with st.spinner("辨識中…"):
                         client = OpenAI(api_key=key, max_retries=0, timeout=60.0)
                         vision = run_vision(client, read_setting("OPENAI_MODEL", "gpt-5.4-mini"), image)
-                    vision["png"] = image["bytes"]
-                    st.session_state.used += vision["requests"]
-                    st.session_state.vision = vision
+                        usage["used"] += vision["requests"]
+                        vision["png"] = image["bytes"]
+                        st.session_state.vision = vision
 
     vision = st.session_state.vision
     if vision is not None:
@@ -645,4 +676,4 @@ with tab_vision:
         st.download_button("下載辨識紀錄", json.dumps(download, ensure_ascii=False, indent=2),
                            "travel_vision_record.json", mime="application/json")
 
-counter.write(f"這個session已送出 **{st.session_state.used}／{MAX_REQUESTS}** 次請求。")
+counter.write(f"這個session已送出 **{st.session_state.usage['used']}／{MAX_REQUESTS}** 次請求。")
