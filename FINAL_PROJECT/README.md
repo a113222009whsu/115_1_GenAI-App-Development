@@ -2,9 +2,10 @@
 
 生成式AI應用開發期末專題（第二組）。旅客用一般說法問「這個能不能帶上飛機、能不能帶回台灣」，App查本組整理的官方規定後回答，並附上引用段落讓人回原文核對；需要時幫忙整理打包清單草稿。在國外看不懂菜單或商品包裝時，拍照就能得到翻譯、過敏原提醒與台幣價格。
 
-- **Sreamlit：https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/**
-- **GitHub：https://github.com/a113222009whsu/115_1_GenAI-App-Development.git**
-- 規格與驗收結果：[SPEC.md](SPEC.md)（驗收結果在第10節）｜AI使用說明：[AI使用紀錄.md](AI使用紀錄.md)｜所有參考連結：第6節
+- **雲端App：https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/**
+- **GitHub：https://github.com/a113222009whsu/115_1_GenAI-App-Development/tree/main/FINAL_PROJECT**
+- 組員：王煦、蕭湘傑、吳綺恩
+- 規格與驗收結果：[SPEC.md](SPEC.md)（驗收結果在第10節）｜期末驗收表：[期末驗收表.md](期末驗收表.md)｜AI使用說明：[AI使用紀錄.md](AI使用紀錄.md)｜所有參考連結：第6節
 - 起點：期末範例「宿舍規定助理」（第11週修訂版App的檢索函式＋第14週精簡版App的Agent迴圈），加上第12週Vision App的圖片函式
 
 ### 為什麼做這個題目
@@ -86,8 +87,22 @@
 
 ### 2-1 本機執行
 
+先進入專案資料夾`FINAL_PROJECT`。
+
+**Mac（zsh）**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+streamlit run app.py
+```
+
+**Windows（PowerShell）**
+
 ```powershell
-py -3.14 -m venv .venv
+py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 copy .env.example .env
 .\.venv\Scripts\python.exe -m streamlit run app.py
@@ -100,7 +115,7 @@ copy .env.example .env
 **分頁1｜行李與入境規定問答**
 
 1. 展開「目前收錄的規定」，確認3份規定共21段。
-2. 在「你的問題」輸入問題，按「送出」。**按送出才呼叫API**；空白問題不送出。
+2. 展開「範例問題」可以直接複製題目；在「你的問題」輸入問題（最多300字），按「送出」。**按送出才呼叫API**；空白問題不送出。
 3. 看「回答」：有答案時，下面列出引用段落，展開就能看原文；資訊不足時不列段落。
 4. 要求整理打包清單時，會出現「打包清單草稿」表格，每個物品都有依據代號。
 5. 看「Agent的每一步」：每一輪用了哪個工具、參數是什麼、查到哪些段落、有沒有被擋下。
@@ -109,7 +124,7 @@ copy .env.example .env
 **分頁2｜拍照看標示**
 
 1. （可選）在側欄填入當天匯率，例如日圓填0.21。不填就不換算。
-2. 上傳菜單或商品包裝照片（可先用`sample_data/`的兩張虛構菜單），按「送出」。
+2. 上傳菜單或商品包裝照片（可先在「範例菜單圖」下載兩張虛構菜單），按「送出」。
 3. 看翻譯卡片：看不清楚的價格會顯示「看不清楚」，原因寫在黃色提醒；含肉時會提示到分頁1查能不能帶回台灣。
 4. 展開「圖上的關鍵原文」對照原圖核對。
 
@@ -117,7 +132,7 @@ copy .env.example .env
 
 ### 2-3 部署到Streamlit Community Cloud
 
-步驟見第8週3-1節：Main file path填`app.py`，Secrets依`.streamlit/secrets.example.toml`填寫。部署後用**沒登入組員帳號的瀏覽器視窗**打開網址，兩個分頁各試一次，再把網址填到本頁最上方。
+步驟見第8週3-1節：Main file path填`FINAL_PROJECT/app.py`，Secrets依`.streamlit/secrets.example.toml`填寫。部署後用**沒登入組員帳號的瀏覽器視窗**打開網址，兩個分頁各試一次。
 
 ### 2-4 驗收
 
@@ -141,14 +156,14 @@ Agent每一輪都把前面的對話與工具結果整份送回模型，所以**�
 
 | 項目 | 本組填寫 |
 |---|---|
-| 價格查詢日期與來源 | ＿＿ |
-| 驗收期間實際用量 | ＿＿次請求，約＿＿美元 |
+| 價格查詢日期與來源 | 2026-12-25，以OpenAI後台使用情況頁的實際計費為準；官方單價見第6節價格頁 |
+| 驗收期間實際用量 | 本機第一輪8個情境共24次請求、25,566 tokens、約US$0.03（平均每個情境不到US$0.004）；詳見[SPEC.md](SPEC.md) 10-5 |
 
-保護措施：每個session最多40次請求；OpenAI後台替專案設定用量上限；SDK不自動重試；報告結束後移除Cloud上的金鑰。
+保護措施：每個session最多40次請求；問題最多300字；OpenAI後台替專案設定支出上限US$10；SDK不自動重試；報告結束後移除Cloud上的金鑰。
 
 ## 4 限制
 
-- 規定是本組在＿＿（整理日期）依官方網站整理的**摘要**，不是即時資料；各航空公司可能有更嚴格的規定。出發前請以航空公司與官方公告為準。
+- 規定是本組在2026-12-23依官方網站整理的**摘要**，不是即時資料；各航空公司可能有更嚴格的規定。出發前請以航空公司與官方公告為準。
 - 多步驟要靠資料裡寫清楚的對照，模型才會想到再查一次；只在規則裡叫它多查，效果有限。
 - 相似度門檻0.2擋不掉不相關的段落，靠模型規則回答insufficient。
 - 過敏原只是依圖上文字的提醒，**不能取代向店家確認**；照片模糊、反光、手寫字都可能看錯。
@@ -160,10 +175,13 @@ Agent每一輪都把前面的對話與工具結果整份送回模型，所以**�
 
 在本資料夾執行離線驗證（假client，不送出網路請求、不需要金鑰）：
 
-```powershell
-.\.venv\Scripts\python.exe -X utf8 scripts/verify_offline.py   # 20項：Agent迴圈、擋下、打包清單檢查、Vision欄位、台幣換算
-.\.venv\Scripts\python.exe -X utf8 scripts/ui_test.py          # 畫面：空白問題、缺金鑰、接近上限都不送請求
+```bash
+# Mac（已 source .venv/bin/activate）
+python -X utf8 scripts/verify_offline.py   # 20項：Agent迴圈、擋下、打包清單檢查、Vision欄位、台幣換算
+python -X utf8 scripts/ui_test.py          # 畫面：空白問題、缺金鑰、接近上限都不送請求，問題限300字
 ```
+
+Windows把`python`換成`.\.venv\Scripts\python.exe`。
 
 真實API驗收依第2-4節操作，結果寫在[SPEC.md](SPEC.md)第10節。
 
@@ -171,12 +189,12 @@ Agent每一輪都把前面的對話與工具結果整份送回模型，所以**�
 
 | 類別 | 連結 |
 |---|---|
-| 本專題雲端App | （部署後填入） |
-| 本專題GitHub | （填入Repo網址） |
-| 規定資料來源：交通部民用航空局 | https://www.caa.gov.tw （請換成實際頁面網址） |
-| 規定資料來源：桃園國際機場 | https://www.taoyuan-airport.com （同上） |
-| 規定資料來源：財政部關務署 | https://web.customs.gov.tw （同上） |
-| 規定資料來源：農業部動植物防疫檢疫署 | https://www.aphia.gov.tw （同上） |
+| 本專題雲端App | https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/ |
+| 本專題GitHub | https://github.com/a113222009whsu/115_1_GenAI-App-Development/tree/main/FINAL_PROJECT |
+| 行動電源新制（民航局新聞稿，行政院網站） | https://www.ey.gov.tw/Page/88F151FFCE5C741E/499acbac-2df6-498e-a272-cdd8f8312d61 |
+| 液體與隨身行李：桃園國際機場 | https://www.taoyuan-airport.com |
+| 入境通關、菸酒免稅、紅線申報：財政部關務署 | https://web.customs.gov.tw/taichung/singlehtml/3148 |
+| 肉製品禁止入境與罰則：農業部 | https://www.moa.gov.tw/ws.php?id=2515537 |
 | OpenAI文字生成（Responses API） | https://platform.openai.com/docs/guides/text |
 | OpenAI Responses API reference | https://platform.openai.com/docs/api-reference/responses |
 | OpenAI價格頁（成本估算用） | https://platform.openai.com/docs/pricing |
