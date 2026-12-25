@@ -200,4 +200,5 @@ Windows把`python`換成`.\.venv\Scripts\python.exe`。
 | OpenAI價格頁（成本估算用） | https://platform.openai.com/docs/pricing |
 | Streamlit Community Cloud | https://streamlit.io/cloud |
 
+來源頁面於2026-12-26另存成PDF，放在[`data/來源/`](data/來源/)，供網頁變動後對照。
 套件版本見[requirements.txt](requirements.txt)：streamlit 1.63.0、openai 2.49.0、python-dotenv 1.2.3、pillow 12.3.0。
