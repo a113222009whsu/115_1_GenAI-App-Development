@@ -1,0 +1,5 @@
+# 與期末範例相同的直接依賴，另加第12週Vision用的pillow；Streamlit Cloud依這個檔案安裝。
+streamlit==1.63.0
+openai==2.49.0
+python-dotenv==1.2.3
+pillow==12.3.0
