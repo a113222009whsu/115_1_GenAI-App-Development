@@ -1,9 +1,10 @@
 # 出國旅遊避雷小幫手（期末專題：Agent＋RAG＋Vision）
 
-生成式AI應用開發期末專題（＿＿組）。旅客用一般說法問「這個能不能帶上飛機、能不能帶回台灣」，App查本組整理的官方規定後回答，並附上引用段落讓人回原文核對；需要時幫忙整理打包清單草稿。在國外看不懂菜單或商品包裝時，拍照就能得到翻譯、過敏原提醒與台幣價格。
+生成式AI應用開發期末專題（第二組）。旅客用一般說法問「這個能不能帶上飛機、能不能帶回台灣」，App查本組整理的官方規定後回答，並附上引用段落讓人回原文核對；需要時幫忙整理打包清單草稿。在國外看不懂菜單或商品包裝時，拍照就能得到翻譯、過敏原提醒與台幣價格。
 
-- 雲端網址：（部署後填入）
-- 規格：[SPEC.md](SPEC.md)｜驗收：[期末驗收表.md](期末驗收表.md)｜AI使用說明：[AI使用紀錄.md](AI使用紀錄.md)
+- **Sreamlit：https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/**
+- **GitHub：https://github.com/a113222009whsu/115_1_GenAI-App-Development.git**
+- 規格與驗收結果：[SPEC.md](SPEC.md)（驗收結果在第10節）｜AI使用說明：[AI使用紀錄.md](AI使用紀錄.md)｜所有參考連結：第6節
 - 起點：期末範例「宿舍規定助理」（第11週修訂版App的檢索函式＋第14週精簡版App的Agent迴圈），加上第12週Vision App的圖片函式
 
 ### 為什麼做這個題目
@@ -123,7 +124,7 @@ copy .env.example .env
 1. 依序跑`questions.json`的8題，對照「預期行為」。
 2. 分頁1每題看「Agent的每一步」，確認工具用得對、查詢字句合理；展開引用段落，確認回答在原文裡找得到。
 3. 分頁2對照原圖，逐項核對價格與過敏原。
-4. 結果填進[期末驗收表.md](期末驗收表.md)。**每題最好跑兩次以上**。
+4. 結果填進[SPEC.md](SPEC.md)第10節。**每題最好跑兩次以上**。
 
 ## 3 成本估算
 
@@ -164,4 +165,21 @@ Agent每一輪都把前面的對話與工具結果整份送回模型，所以**�
 .\.venv\Scripts\python.exe -X utf8 scripts/ui_test.py          # 畫面：空白問題、缺金鑰、接近上限都不送請求
 ```
 
-真實API驗收依第2-4節操作，結果寫在[期末驗收表.md](期末驗收表.md)。
+真實API驗收依第2-4節操作，結果寫在[SPEC.md](SPEC.md)第10節。
+
+## 6 連結
+
+| 類別 | 連結 |
+|---|---|
+| 本專題雲端App | （部署後填入） |
+| 本專題GitHub | （填入Repo網址） |
+| 規定資料來源：交通部民用航空局 | https://www.caa.gov.tw （請換成實際頁面網址） |
+| 規定資料來源：桃園國際機場 | https://www.taoyuan-airport.com （同上） |
+| 規定資料來源：財政部關務署 | https://web.customs.gov.tw （同上） |
+| 規定資料來源：農業部動植物防疫檢疫署 | https://www.aphia.gov.tw （同上） |
+| OpenAI文字生成（Responses API） | https://platform.openai.com/docs/guides/text |
+| OpenAI Responses API reference | https://platform.openai.com/docs/api-reference/responses |
+| OpenAI價格頁（成本估算用） | https://platform.openai.com/docs/pricing |
+| Streamlit Community Cloud | https://streamlit.io/cloud |
+
+套件版本見[requirements.txt](requirements.txt)：streamlit 1.63.0、openai 2.49.0、python-dotenv 1.2.3、pillow 12.3.0。
