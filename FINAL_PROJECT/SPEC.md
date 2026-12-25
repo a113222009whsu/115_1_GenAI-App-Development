@@ -1,7 +1,7 @@
 # SPEC｜出國旅遊避雷小幫手（Agent＋RAG＋Vision）
 
 第二組（3人：王煦、蕭湘傑、吳綺恩）｜核可日期：第14週課堂｜老師核可：✅
-雲端App：＿＿（可點擊網址）｜GitHub：＿＿
+雲端App：https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/ ｜GitHub：https://github.com/a113222009whsu/115_1_GenAI-App-Development.git
 
 > 開發順序：**先寫這份規格 → 交給AI依規格產生程式 → 依第6節測試 → 結果寫在第10節**。規格改了就記在第9節，可以有多個版本。
 > 起點：期末範例「宿舍規定助理」（第11週檢索函式＋第14週精簡版Agent迴圈），再加上第12週Vision的圖片檢查與送出函式。
