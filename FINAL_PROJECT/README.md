@@ -191,9 +191,9 @@ Windows把`python`換成`.\.venv\Scripts\python.exe`。
 |---|---|
 | 本專題雲端App | https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/ |
 | 本專題GitHub | https://github.com/a113222009whsu/115_1_GenAI-App-Development/tree/main/FINAL_PROJECT |
-| 行動電源新制（民航局新聞稿，行政院網站） | https://www.ey.gov.tw/Page/88F151FFCE5C741E/499acbac-2df6-498e-a272-cdd8f8312d61 |
+| 行動電源新制（民航局2026年4月8日起實施，公視新聞報導） | https://news.pts.org.tw/article/802692 |
 | 液體與隨身行李：桃園國際機場 | https://www.taoyuan-airport.com |
-| 入境通關、菸酒免稅、紅線申報：財政部關務署 | https://web.customs.gov.tw/taichung/singlehtml/3148 |
+| 入境通關、菸酒免稅、自用行李免稅額3萬5千元、紅線申報：財政部關務署 | https://web.customs.gov.tw/taichung/singlehtml/3148 |
 | 肉製品禁止入境與罰則：農業部 | https://www.moa.gov.tw/ws.php?id=2515537 |
 | OpenAI文字生成（Responses API） | https://platform.openai.com/docs/guides/text |
 | OpenAI Responses API reference | https://platform.openai.com/docs/api-reference/responses |
