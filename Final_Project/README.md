@@ -190,7 +190,7 @@ Windows把`python`換成`.\.venv\Scripts\python.exe`。
 | 類別 | 連結 |
 |---|---|
 | 本專題雲端App | https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/ |
-| 本專題GitHub | https://github.com/a113222009whsu/115_1_GenAI-App-Development/tree/main/FINAL_PROJECT |
+| 本專題GitHub | https://github.com/a113222009whsu/115_1_GenAI-App-Development/tree/main/Final_Project |
 | 行動電源新制（民航局2026年4月8日起實施，公視新聞報導） | https://news.pts.org.tw/article/802692 |
 | 液體與隨身行李：桃園國際機場 | https://www.taoyuan-airport.com |
 | 入境通關、菸酒免稅、自用行李免稅額3萬5千元、紅線申報：財政部關務署 | https://web.customs.gov.tw/taichung/singlehtml/3148 |
