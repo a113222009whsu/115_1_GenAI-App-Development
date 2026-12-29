@@ -3,7 +3,7 @@
 生成式AI應用開發期末專題（第二組）。旅客用一般說法問「這個能不能帶上飛機、能不能帶回台灣」，App查本組整理的官方規定後回答，並附上引用段落讓人回原文核對；需要時幫忙整理打包清單草稿。在國外看不懂菜單或商品包裝時，拍照就能得到翻譯、過敏原提醒與台幣價格。
 
 - **雲端App：https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/**
-- **GitHub：https://github.com/a113222009whsu/115_1_GenAI-App-Development/tree/main/FINAL_PROJECT**
+- **GitHub：https://github.com/a113222009whsu/115_1_GenAI-App-Development/tree/main/Final_Project**
 - 組員：王煦、蕭湘傑、吳綺恩
 - 規格與驗收結果：[SPEC.md](SPEC.md)（驗收結果在第10節）｜期末驗收表：[期末驗收表.md](期末驗收表.md)｜AI使用說明：[AI使用紀錄.md](AI使用紀錄.md)｜所有參考連結：第6節
 - 起點：期末範例「宿舍規定助理」（第11週修訂版App的檢索函式＋第14週精簡版App的Agent迴圈），加上第12週Vision App的圖片函式
