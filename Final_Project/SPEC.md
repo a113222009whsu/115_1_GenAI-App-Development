@@ -178,8 +178,8 @@ answered至少要引用1段；只能引用這題真的查到的代號；不合�
 | 欄位 | 本組填寫 |
 |---|---|
 | 組別、組員、填寫時間 | 第二組（王煦、蕭湘傑、吳綺恩）｜2026-12-25 |
-| Repo網址、分支、commit | https://github.com/a113222009whsu/115_1_GenAI-App-Development/tree/main/FINAL_PROJECT ｜main最新commit |
-| 雲端App網址、Main file path | https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/ ｜`FINAL_PROJECT/app.py` |
+| Repo網址、分支、commit | https://github.com/a113222009whsu/115_1_GenAI-App-Development/tree/main/Final_Project ｜main最新commit |
+| 雲端App網址、Main file path | https://1151genai-app-development-h2qgkykaqq3vgxayja2xo8.streamlit.app/ ｜`Final_Project/app.py` |
 | 資料來源與可公開範圍 | `data/`3份依官方資料整理的規定摘要、`sample_data/`2張虛構菜單，可公開 |
 
 ### 10-2 驗收情境（對照第6節）
